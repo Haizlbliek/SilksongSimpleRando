@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<SilksongDllPath>C:\Program Files (x86)\Steam\steamapps\common\Hollow Knight Silksong\Hollow Knight Silksong_Data\Managed\</SilksongDllPath>
+		<BepInEx>C:\Program Files (x86)\Steam\steamapps\common\Hollow Knight Silksong\BepInEx\</BepInEx>
+		<OutputDirectory>C:\Program Files (x86)\Steam\steamapps\common\Hollow Knight Silksong\BepInEx\plugins\</OutputDirectory>
+	</PropertyGroup>
+
+	<Target Name="CopyData" AfterTargets="AfterBuild">
+		<Copy SourceFiles="./bin/Debug/net48/Rando.dll" DestinationFolder="$(OutputDirectory)" />
+		<Copy SourceFiles="./bin/Debug/net48/Rando.pdb" DestinationFolder="$(OutputDirectory)" />
+	</Target>
+
+	<PropertyGroup>
+		<TargetFramework>net48</TargetFramework>
+
+		<ImplicitUsings>disable</ImplicitUsings>
+
+		<Nullable>disable</Nullable>
+
+		<LangVersion>latest</LangVersion>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="$(SilksongDllPath)/Assembly-CSharp.dll"><Private>false</Private></Reference>
+		<Reference Include="$(SilksongDllPath)/Assembly-CSharp-firstpass.dll"><Private>false</Private></Reference>
+		<Reference Include="$(SilksongDllPath)/UnityEngine.InputLegacyModule.dll"><Private>false</Private></Reference>
+		<Reference Include="$(SilksongDllPath)/UnityEngine.UI.dll"><Private>false</Private></Reference>
+		<Reference Include="$(SilksongDllPath)/UnityEngine.dll"><Private>false</Private></Reference>
+		<Reference Include="$(SilksongDllPath)/UnityEngine.CoreModule.dll"><Private>false</Private></Reference>
+		<Reference Include="$(SilksongDllPath)/UnityEngine.Physics2DModule.dll"><Private>false</Private></Reference>
+		<Reference Include="$(SilksongDllPath)/TeamCherry.Cinematics.dll"><Private>false</Private></Reference>
+		<Reference Include="$(SilksongDllPath)/TeamCherry.Localization.dll"><Private>false</Private></Reference>
+		<Reference Include="$(SilksongDllPath)/TeamCherry.NestedFadeGroup.dll"><Private>false</Private></Reference>
+		<Reference Include="$(SilksongDllPath)/TeamCherry.SharedUtils.dll"><Private>false</Private></Reference>
+		<Reference Include="$(SilksongDllPath)/TeamCherry.Splines.dll"><Private>false</Private></Reference>
+		<Reference Include="$(SilksongDllPath)/TeamCherry.TK2D.dll"><Private>false</Private></Reference>
+		<Reference Include="$(SilksongDllPath)/TeamCherry.BuildBot.dll"><Private>false</Private></Reference>
+
+		<Reference Include="$(BepInEx)/core/BepInEx.dll"><Private>false</Private></Reference>
+		<Reference Include="$(BepInEx)/core/0Harmony.dll"><Private>false</Private></Reference>
+	</ItemGroup>
+
+</Project>
